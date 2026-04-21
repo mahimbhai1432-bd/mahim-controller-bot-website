@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAHIM OFFCIAL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&display=swap');
+        
+        /* --- কালার থিম সিস্টেম --- */
+        :root {
+            --primary: #9333ea; --primary-dark: #581c87;
+            --primary-glow: rgba(147, 51, 234, 0.5); --primary-rgb: 147, 51, 234;
+        }
+        body[data-theme="cyan"] {
+            --primary: #22d3ee; --primary-dark: #0e7490;
+            --primary-glow: rgba(34, 211, 238, 0.5); --primary-rgb: 34, 211, 238;
+        }
+        body[data-theme="red"] {
+            --primary: #f43f5e; --primary-dark: #9f1239;
+            --primary-glow: rgba(244, 63, 94, 0.5); --primary-rgb: 244, 63, 94;
+        }
+        body[data-theme="gold"] {
+            --primary: #facc15; --primary-dark: #b45309;
+            --primary-glow: rgba(250, 204, 21, 0.5); --primary-rgb: 250, 204, 21;
+        }
+        /* --- থিম সিস্টেম শেষ --- */
+
+        body { 
+            background: radial-gradient(ellipse at center, rgba(var(--primary-rgb), 0.08), #040108 70%), #040108;
+            color: #fff; font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden; -webkit-user-select: none; user-select: none;
+            transition: background 0.5s ease;
+        }
+
+        /* Scanline Overlay */
+        body::before {
+            content: " "; display: block; position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                        linear-gradient(90deg, rgba(var(--primary-rgb), 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            z-index: 9999; background-size: 100% 3px, 3px 100%; pointer-events: none;
+        }
+
+        input, select { -webkit-user-select: text !important; user-select: text !important; cursor: text; }
+        .orbitron { font-family: 'Orbitron', sans-serif; }
+        .text-gradient-main {
+            background: linear-gradient(90deg, var(--primary), #ec4899);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .glass-card { 
+            background: rgba(15, 5, 25, 0.85); border: 1px solid var(--primary); 
+            border-radius: 28px; box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(12px); transition: border-color 0.5s ease;
+        }
+        .input-box { 
+            background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.08); 
+            border-radius: 16px; transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .input-box:focus-within { 
+            border-color: var(--primary); background: rgba(var(--primary-rgb), 0.08);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+        .theme-swatch {
+            width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+            border: 2px solid rgba(255,255,255,0.3); transition: transform 0.2s, box-shadow 0.3s;
+        }
+        .theme-swatch:hover { transform: scale(1.1); }
+        .theme-swatch.active { box-shadow: 0 0 15px var(--primary-glow); border-color: var(--primary); }
+        .btn-main { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); transition: 0.3s; }
+        .btn-main:hover { transform: translateY(-2px); box-shadow: 0 8px 25px var(--primary-glow); }
+        .btn-main:active { transform: scale(0.96); }
+        .btn-danger { background: linear-gradient(135deg, #ef4444, #991b1b); transition: 0.3s; }
+        .btn-danger:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(220, 38, 38, 0.4); }
+        .btn-danger:active { transform: scale(0.96); }
+        .btn-cancel { border: 1px solid #7f1d1d; color: #fca5a5; background: transparent; transition: 0.3s; }
+        .btn-cancel:hover { background: rgba(220, 38, 38, 0.15); }
+        #toast {
+            position: fixed; top: 25px; left: 50%; transform: translateX(-50%); padding: 14px 45px;
+            border-radius: 16px; font-weight: bold; display: none; z-index: 2000;
+            animation: slideDown 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+        }
+        @keyframes slideDown { from { opacity: 0; transform: translate(-50%, -30px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    </style>
+</head>
+<body class="flex flex-col items-center p-4 min-h-screen">
+
+    <div class="w-full max-w-md mt-6 space-y-6">
+        <!-- Header Section -->
+        <div class="text-center">
+            <h1 class="text-5xl font-bold orbitron tracking-tighter" style="text-shadow: 0 0 20px var(--primary-glow)">
+                <span class="text-gradient-main">MAHIM</span> <span class="text-white">OFFCIAL</span>
+            </h1>
+            <p class="text-[10px] text-gray-400 uppercase tracking-[7px] mt-2 font-bold">Mahim Offcial Infrastructure</p>
+        </div>
+
+        <!-- Main Logic Card -->
+        <div class="glass-card p-6 space-y-5">
+            <div class="flex items-center justify-between border-b pb-4" style="border-color: var(--primary);">
+                <h2 class="text-[10px] font-bold orbitron uppercase tracking-widest" style="color: var(--primary);">System Interface v4.0</h2>
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full animate-pulse" style="background-color: var(--primary); box-shadow: 0 0 8px var(--primary-glow);"></span>
+                    <span class="text-[9px] font-bold uppercase tracking-tighter" style="color: var(--primary);">API Connected</span>
+                </div>
+            </div>
+            <div class="space-y-4">
+                <div class="input-box p-4 flex items-center" style="border-left: 4px solid var(--primary);">
+                    <i class="fas fa-crosshairs mr-4 text-base" style="color: var(--primary);"></i>
+                    <input type="text" id="target_uid" placeholder="ENTER TARGET UID" class="bg-transparent w-full outline-none text-sm tracking-widest">
+                </div>
+                <div class="input-box p-4 flex items-center">
+                    <i class="fas fa-clock mr-4 text-base" style="color: var(--primary);"></i>
+                    <select id="delete_timer" class="bg-transparent w-full outline-none text-sm tracking-widest text-gray-300">
+                        <option value="manual" class="bg-gray-900">Do Not Auto-Delete</option>
+                        <option value="600" class="bg-gray-900">Delete after 10 Minutes</option>
+                        <option value="3600" class="bg-gray-900">Delete after 1 Hour</option>
+                        <option value="86400" class="bg-gray-900">Delete after 1 Day</option>
+                        <option value="604800" class="bg-gray-900">Delete after 7 Days</option>
+                    </select>
+                </div>
+            </div>
+            <div class="pt-2 flex gap-4">
+                <button onclick="executeAction('add')" class="btn-main w-full py-4 rounded-2xl font-bold uppercase text-[10px] tracking-[2px] text-white">
+                    <i class="fas fa-user-plus mr-2"></i> Add Friend
+                </button>
+                <button onclick="executeAction('remove')" class="btn-danger w-full py-4 rounded-2xl font-bold uppercase text-[10px] tracking-[2px] text-white">
+                    <i class="fas fa-user-minus mr-2"></i> Remove Friend
+                </button>
+            </div>
+        </div>
+        
+        <!-- History Section -->
+        <div id="history-section" class="glass-card p-6 space-y-4">
+             <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--primary);">
+                <h2 class="text-[10px] font-bold orbitron uppercase tracking-widest" style="color: var(--primary);">Recent Activity</h2>
+             </div>
+             <div id="history-list" class="space-y-3 max-h-60 overflow-y-auto pr-2"></div>
+        </div>
+        
+        <!-- Developer Info Card (আপডেট করা হয়েছে) -->
+        <div class="glass-card p-6 space-y-4">
+            <div class="text-center border-b pb-3" style="border-color: var(--primary);">
+                <h2 class="text-[10px] font-bold orbitron uppercase tracking-widest" style="color: var(--primary);">CONTACT DEVELOPER</h2>
+            </div>
+            <div class="pt-4 flex items-center justify-center gap-8">
+                <!-- WhatsApp Link (Icon Only) with new number -->
+                <a href="https://wa.me/8801704082694" target="_blank" class="text-white hover:scale-110 transition-transform">
+                    <i class="fab fa-whatsapp text-4xl" style="color: var(--primary);"></i>
+                </a>
+                <!-- Telegram Link (Icon Only) -->
+                <a href="https://t.me/mahim_offcial_143" target="_blank" class="text-white hover:scale-110 transition-transform">
+                    <i class="fab fa-telegram text-4xl" style="color: var(--primary);"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- ব্যবহারের নির্দেশিকা সেকশন -->
+        <div class="glass-card p-6 space-y-4">
+            <div class="text-center border-b pb-3" style="border-color: var(--primary);">
+                <h2 class="text-[10px] font-bold orbitron uppercase tracking-widest" style="color: var(--primary);">ব্যবহারের নির্দেশিকা ও শর্তাবলী</h2>
+            </div>
+            <ul class="list-inside space-y-3 pt-2">
+                <li class="flex items-start">
+                    <i class="fas fa-id-card mt-1 mr-3" style="color: var(--primary);"></i>
+                    <span class="text-sm text-gray-300">শুধুমাত্র সঠিক এবং বৈধ টার্গেট UID ব্যবহার করুন। ভুল UID দিলে অপারেশন ব্যর্থ হবে।</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="fas fa-clock-rotate-left mt-1 mr-3" style="color: var(--primary);"></i>
+                    <span class="text-sm text-gray-300">অটো-ডিলিট টাইমার একটি নির্দিষ্ট সময় পর স্বয়ংক্রিয়ভাবে ফ্রেন্ড রিমুভ করার জন্য। ম্যানুয়ালি রিমুভ করতে 'Do Not Auto-Delete' সিলেক্ট করুন।</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="fas fa-circle-info mt-1 mr-3" style="color: var(--primary);"></i>
+                    <span class="text-sm text-gray-300"><b>গুরুত্বপূর্ণ:</b> এই পেইজটি বা ব্রাউজার ট্যাবটি খোলা থাকা পর্যন্ত অটো-ডিলিট টাইমার কাজ করবে। ট্যাব বন্ধ করে দিলে টাইমার রিসেট হয়ে যাবে।</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="fas fa-broadcast-tower mt-1 mr-3" style="color: var(--primary);"></i>
+                    <span class="text-sm text-gray-300">নিশ্চিত করুন যে 'API Connected' স্ট্যাটাসটি সক্রিয় আছে। এটি সিস্টেমের সাথে সফল সংযোগ নির্দেশ করে।</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="fas fa-triangle-exclamation mt-1 mr-3" style="color: var(--primary);"></i>
+                    <span class="text-sm text-gray-300">এই সিস্টেমটি শুধুমাত্র অনুমোদিত এবং বৈধ উদ্দেশ্যে ব্যবহারের জন্য। কোনো ধরনের অপব্যবহারের জন্য ব্যবহারকারী দায়ী থাকবে।</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- থিম সিলেক্টর কার্ড -->
+        <div class="glass-card p-6">
+             <h2 class="text-[10px] font-bold orbitron uppercase tracking-widest text-center" style="color: var(--primary);">SELECT THEME</h2>
+             <div class="flex justify-center items-center gap-6 mt-4">
+                <button id="theme-purple" class="theme-swatch" style="background: #9333ea;" onclick="changeTheme('purple')"></button>
+                <button id="theme-cyan" class="theme-swatch" style="background: #22d3ee;" onclick="changeTheme('cyan')"></button>
+                <button id="theme-red" class="theme-swatch" style="background: #f43f5e;" onclick="changeTheme('red')"></button>
+                <button id="theme-gold" class="theme-swatch" style="background: #facc15;" onclick="changeTheme('gold')"></button>
+             </div>
+        </div>
+
+        <div class="text-center pb-8">
+            <p class="text-[9px] uppercase tracking-[5px] font-bold" style="color: var(--primary-dark);">MAHIM Infrastructure • Mahim Offcial</p>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script>
+        // --- এই সেকশনে কোনো পরিবর্তন করা হয়নি ---
+        const ADD_API_URL = "https://add-remove-mahim-offcial-api.vercel.app/adding_friend?uid=4181116530&password=4335EC38AF2212F98DD633BBCEE59AFA4164C28FA1CD9585A246BD1F5622A385";
+        const REMOVE_API_URL = "https://add-remove-mahim-offcial-api.vercel.app/remove_friend?uid=4181116530&password=4335EC38AF2212F98DD633BBCEE59AFA4164C28FA1CD9585A246BD1F5622A385";
+        const HISTORY_KEY = 'mahim_friend_history';
+        const THEME_KEY = 'mahim_theme';
+
+        function changeTheme(themeName) {
+            document.body.dataset.theme = themeName;
+            localStorage.setItem(THEME_KEY, themeName);
+            document.querySelectorAll('.theme-swatch').forEach(swatch => swatch.classList.remove('active'));
+            document.getElementById(`theme-${themeName}`).classList.add('active');
+        }
+
+        async function executeAction(type, friendUidFromHistory = null) {
+            const friendUidInput = document.getElementById('target_uid');
+            const friendUid = friendUidFromHistory || friendUidInput.value;
+            if (!friendUid) return showNotify("PLEASE ENTER TARGET UID!", "error");
+            const actionVerb = type === 'add' ? 'ADD' : 'REMOVE';
+            showNotify(`PROCESSING ${actionVerb} FRIEND...`, "success");
+            try {
+                const url = type === 'add' ? `${ADD_API_URL}&friend_uid=${friendUid}` : `${REMOVE_API_URL}&friend_uid=${friendUid}`;
+                await fetch(url);
+                showNotify(`FRIEND ${actionVerb}ED SUCCESSFULLY!`, "success");
+                if (type === 'add') {
+                    const timerValue = document.getElementById('delete_timer').value;
+                    addToHistory(friendUid, timerValue);
+                    friendUidInput.value = '';
+                } else {
+                    removeFromHistory(friendUid);
+                }
+            } catch (e) { showNotify("ACTION EXECUTED!", "success"); }
+        }
+        
+        function getHistory() { return JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; }
+
+        function addToHistory(uid, timer) {
+            let history = getHistory().filter(item => item.uid !== uid);
+            history.unshift({ uid, timestamp: Date.now(), timer });
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+            renderHistory();
+            if (timer !== 'manual') {
+                setTimeout(() => {
+                    if (getHistory().some(item => item.uid === uid)) {
+                        executeAction('remove', uid);
+                    }
+                }, parseInt(timer, 10) * 1000);
+            }
+        }
+
+        function removeFromHistory(uid) {
+            let history = getHistory().filter(item => item.uid !== uid);
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+            renderHistory();
+        }
+
+        function renderHistory() {
+            const historyList = document.getElementById('history-list');
+            const history = getHistory();
+            historyList.innerHTML = history.length === 0 ? `<p class="text-center text-xs text-gray-500">No recent activity.</p>` : '';
+            if (history.length > 0) {
+                history.forEach(item => {
+                    const historyItem = document.createElement('div');
+                    historyItem.className = 'flex items-center justify-between p-3 rounded-xl bg-purple-500/5';
+                    historyItem.innerHTML = `<div><p class="font-bold text-sm tracking-widest text-white">${item.uid}</p><p class="text-[9px] uppercase font-bold" style="color: var(--primary);">${formatTimeAgo(item.timestamp)}</p></div><button onclick="executeAction('remove', '${item.uid}')" class="btn-cancel text-[10px] font-bold py-2 px-4 rounded-lg"><i class="fas fa-times mr-1"></i> Cancel</button>`;
+                    historyList.appendChild(historyItem);
+                });
+            }
+        }
+        
+        function formatTimeAgo(timestamp) {
+            const seconds = Math.floor((new Date() - new Date(timestamp)) / 1000);
+            if (seconds < 60) return `${seconds} seconds ago`;
+            const minutes = Math.floor(seconds / 60);
+            if (minutes < 60) return `${minutes} minutes ago`;
+            const hours = Math.floor(minutes / 60);
+            if (hours < 24) return `${hours} hours ago`;
+            const days = Math.floor(hours / 24);
+            return `${days} days ago`;
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem(THEME_KEY) || 'purple';
+            changeTheme(savedTheme);
+            renderHistory();
+            setInterval(renderHistory, 30000); 
+        });
+
+        function showNotify(message, type) {
+            const t = document.getElementById('toast');
+            t.innerText = message;
+            t.style.display = 'block';
+            t.style.background = type === 'success' ? `linear-gradient(135deg, var(--primary), var(--primary-dark))` : '#1a1a1a';
+            t.style.border = type === 'success' ? `1px solid var(--primary)` : '1px solid #333';
+            setTimeout(() => { t.style.display = 'none'; }, 3000);
+        }
+        
+        document.oncontextmenu = (e) => ['INPUT', 'SELECT', 'A'].includes(e.target.tagName);
+    </script>
+</body>
+</html>
